@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feedback Form</title>
+  <style>
+    :root {
+      --primary: #4a90e2;
+      --background: #f4f7fa;
+      --text: #333;
+      --accent: #ffb400;
+      --card: #fff;
+      --shadow: rgba(0, 0, 0, 0.1);
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--background);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .container {
+      background-color: var(--card);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px var(--shadow);
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      transition: 0.4s;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+
+    p {
+      font-size: 14px;
+      margin-bottom: 20px;
+      color: #555;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, textarea {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    textarea {
+      resize: none;
+      height: 100px;
+    }
+
+    .rating {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+
+    .star {
+      font-size: 24px;
+      cursor: pointer;
+      color: #ddd;
+      transition: 0.3s;
+    }
+
+    .star.active {
+      color: var(--accent);
+      transform: scale(1.1);
+    }
+
+    button {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #357abd;
+    }
+
+    .thank-you {
+      display: none;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: 10px;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="feedbackBox">
+    <h2>We Value Your Feedback</h2>
+    <p>Share your thoughts with us. It helps us improve!</p>
+
+    <form id="feedbackForm">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+
+      <div class="rating" id="rating">
+        <span class="star" data-value="1">★</span>
+        <span class="star" data-value="2">★</span>
+        <span class="star" data-value="3">★</span>
+        <span class="star" data-value="4">★</span>
+        <span class="star" data-value="5">★</span>
+      </div>
+
+      <textarea id="message" placeholder="Write your feedback..." required></textarea>
+      <button type="submit">Submit</button>
+    </form>
+
+    <div class="thank-you" id="thankYouMessage">
+      🎉 Thank you for your feedback!
+    </div>
+  </div>
+
+  <script>
+    const stars = document.querySelectorAll('.star');
+    const form = document.getElementById('feedbackForm');
+    const thankYou = document.getElementById('thankYouMessage');
+    let rating = 0;
+
+    stars.forEach(star => {
+      star.addEventListener('click', () => {
+        rating = parseInt(star.dataset.value);
+        stars.forEach(s => s.classList.toggle('active', s.dataset.value <= rating));
+      });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      form.style.display = 'none';
+      thankYou.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
